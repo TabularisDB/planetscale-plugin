@@ -1,0 +1,185 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+    branches: [main]
+    types: [opened, edited, reopened, synchronize]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: planetscale-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref_type != 'tag' }}
+
+jobs:
+  native:
+    name: Package (${{ matrix.platform }}-${{ matrix.arch }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {runner: ubuntu-24.04, platform: linux, arch: x64}
+          - {runner: ubuntu-24.04-arm, platform: linux, arch: arm64}
+          - {runner: macos-15-intel, platform: darwin, arch: x64}
+          - {runner: macos-15, platform: darwin, arch: arm64}
+          - {runner: windows-2025, platform: win32, arch: x64}
+          - {runner: windows-11-arm, platform: win32, arch: arm64}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413
+        with:
+          version: 10.30.3
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: 22
+          architecture: ${{ matrix.arch }}
+      - name: Assert native target
+        env:
+          EXPECTED_PLATFORM: ${{ matrix.platform }}
+          EXPECTED_ARCH: ${{ matrix.arch }}
+        run: node -e "const a = require('node:assert/strict'); a.equal(process.platform, process.env.EXPECTED_PLATFORM); a.equal(process.arch, process.env.EXPECTED_ARCH)"
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm --dir ui install --frozen-lockfile --ignore-scripts
+      - run: pnpm build
+      - run: pnpm test
+      - run: pnpm test:ui
+      - run: pnpm typecheck:ui
+      - run: pnpm package
+      - run: pnpm test:package
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: planetscale-${{ matrix.platform }}-${{ matrix.arch }}
+          path: planetscale-*.zip
+          if-no-files-found: error
+
+  mysql:
+    name: MySQL and Vitess (${{ matrix.flavor }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        flavor: [mysql, vitess]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413
+        with:
+          version: 10.30.3
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: 22
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm build:runtime
+      - name: Start MySQL 8
+        if: matrix.flavor == 'mysql'
+        run: |
+          docker run -d --name mysql -e MYSQL_ROOT_PASSWORD=planetscale-test \
+            -e MYSQL_DATABASE=planetscale_test -p 127.0.0.1:3306:3306 mysql:8.0
+          for attempt in $(seq 1 60); do
+            docker exec mysql mysql -uroot -pplanetscale-test -e 'SELECT 1' planetscale_test >/dev/null 2>&1 && exit 0
+            sleep 2
+          done
+          docker logs mysql
+          exit 1
+      - name: Start Vitess (vttestserver)
+        if: matrix.flavor == 'vitess'
+        run: |
+          docker run -d --name vitess -p 127.0.0.1:3306:33577 -e PORT=33574 -e KEYSPACES=shop \
+            -e NUM_SHARDS=1 -e MYSQL_BIND_HOST=0.0.0.0 -e FOREIGN_KEY_MODE=managed \
+            vitess/vttestserver:mysql80
+          for attempt in $(seq 1 90); do
+            # Ready once vtgate answers a query on the keyspace.
+            docker exec vitess mysql -h127.0.0.1 -P33577 -uci -e 'SHOW TABLES' shop >/dev/null 2>&1 && exit 0
+            sleep 2
+          done
+          docker logs vitess
+          exit 1
+      # Runs the stdio driver end to end against the server started above.
+      - name: Run the integration tests
+        env:
+          MYSQL_TEST_FLAVOR: ${{ matrix.flavor }}
+          MYSQL_TEST_URL: ${{ matrix.flavor == 'vitess' && 'mysql://tabularis:vitess-test@127.0.0.1:3306/shop' || 'mysql://root:planetscale-test@127.0.0.1:3306/planetscale_test' }}
+        run: pnpm test
+
+  checks:
+    name: Format, manifest and Markdown
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413
+        with:
+          version: 10.30.3
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: 22
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm format:check
+      - name: Validate .tabularium against the live registry schema
+        run: npx --yes @tabularium/cli validate .tabularium --registry https://registry.tabularis.dev --kind cloud
+      - name: Lint Markdown
+        run: npx --yes markdownlint-cli "**/*.md" --ignore node_modules --ignore ui/node_modules
+
+  pr-title:
+    name: PR title (Conventional Commits)
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    permissions:
+      pull-requests: read
+    steps:
+      - uses: amannn/action-semantic-pull-request@v6
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  release:
+    name: Publish plugin release
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    needs: [native, mysql, checks]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+      - name: Require a merged commit
+        run: git merge-base --is-ancestor "$GITHUB_SHA" origin/main
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          pattern: planetscale-*
+          merge-multiple: true
+          path: release-assets
+      - name: Validate release assets and write checksums
+        run: |
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict';
+          import {readFile, readdir, writeFile, copyFile} from 'node:fs/promises';
+          import {createHash} from 'node:crypto';
+          const manifest = JSON.parse(await readFile('.tabularium', 'utf8'));
+          const pkg = JSON.parse(await readFile('package.json', 'utf8'));
+          assert.equal(process.env.GITHUB_REF_NAME, `v${manifest.version}`);
+          assert.equal(pkg.version, manifest.version);
+          const platforms = ['linux-x64', 'linux-arm64', 'darwin-x64', 'darwin-arm64', 'win-x64', 'win-arm64'];
+          const expected = platforms.map((platform) => `planetscale-${manifest.version}-${platform}.zip`).sort();
+          assert.deepEqual((await readdir('release-assets')).sort(), expected);
+          await copyFile('.tabularium', 'release-assets/default.tabularium');
+          const checksums = [];
+          for (const name of [...expected, 'default.tabularium']) {
+            const bytes = await readFile(`release-assets/${name}`);
+            checksums.push(`${createHash('sha256').update(bytes).digest('hex')}  ${name}`);
+          }
+          await writeFile('release-assets/SHA256SUMS', checksums.join('\n') + '\n');
+          NODE
+      - name: Publish all native packages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" release-assets/*.zip \
+            release-assets/default.tabularium release-assets/SHA256SUMS \
+            --verify-tag --prerelease --title "PlanetScale $GITHUB_REF_NAME" --generate-notes

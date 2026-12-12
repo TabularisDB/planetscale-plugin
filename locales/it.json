@@ -1,0 +1,200 @@
+{
+  "title": "PlanetScale",
+  "manage": "Apri l'area di lavoro PlanetScale",
+  "loading": "Caricamento…",
+  "refresh": "Aggiorna",
+  "requestFailed": "Richiesta non riuscita",
+  "gridLabel": "Dati PlanetScale",
+  "openDashboard": "Apri in PlanetScale",
+  "unavailable": "Non disponibile per questo branch.",
+  "unknownService": "Questo servizio PlanetScale non è disponibile.",
+  "noConnection": "Apri una connessione PlanetScale salvata nella barra laterale, poi riapri questa scheda.",
+  "selectedConnection": "Connessione selezionata",
+  "yes": "Sì",
+  "no": "No",
+  "services": {
+    "overview": "Panoramica",
+    "branches": "Branch",
+    "deployRequests": "Deploy request",
+    "insights": "Insights",
+    "schema": "Salute dello schema",
+    "backups": "Backup"
+  },
+  "account": {
+    "title": "Collega un account PlanetScale",
+    "connectPlanetScale": "Collega PlanetScale",
+    "description": "Collega la tua organizzazione PlanetScale con un service token, scegli il branch di un database e importalo come connessione di Tabularis.",
+    "manageDescription": "Salva un service token PlanetScale. Sostituisce quello salvato in precedenza.",
+    "connected": "Account collegato",
+    "disconnect": "Scollega account",
+    "organization": "Organizzazione",
+    "chooseOrganization": "Scegli un'organizzazione",
+    "database": "Database",
+    "chooseDatabase": "Scegli un database",
+    "branch": "Branch",
+    "chooseBranch": "Scegli un branch",
+    "noDatabases": "Questo token non vede nessun database. Scegli un'altra organizzazione o controlla i permessi del token.",
+    "postgresUnsupported": "Questo è un database PlanetScale Postgres. Il plugin si collega solo ai database Vitess (MySQL).",
+    "databaseNotReady": "Questo database non è ancora pronto. Attendi che PlanetScale finisca di crearlo o riattivarlo, poi aggiorna.",
+    "kind": {
+      "vitess": "Vitess",
+      "postgres": "Postgres"
+    },
+    "role": {
+      "label": "Accesso",
+      "reader": "Sola lettura",
+      "readerHint": "Solo SELECT. Consigliato per i branch di produzione.",
+      "readwriter": "Lettura e scrittura",
+      "readwriterHint": "Legge e modifica i dati.",
+      "admin": "Amministratore",
+      "adminHint": "Accesso completo, comprese le modifiche allo schema. Sui branch con safe migrations le modifiche allo schema passano comunque dalle deploy request.",
+      "productionWarning": "Questo è un branch di produzione. Le modifiche fatte con questa connessione toccano i dati reali.",
+      "passwordHint": "Tabularis crea una password del branch dedicata a questa connessione e la salva nel portachiavi di sistema. Puoi eliminarla quando vuoi dalle impostazioni del branch."
+    },
+    "import": "Importa connessione",
+    "importing": "Creazione della password e verifica della connessione…",
+    "imported": "Importato {{name}}",
+    "importedHint": "La connessione è salvata e si apre come qualsiasi altra connessione. I servizi PlanetScale compaiono nell'Explorer.",
+    "done": "Fatto",
+    "token": {
+      "label": "Service token",
+      "hint": "Incolla ID e token nel formato id:pscale_tkn_…, oppure solo il token. Tabularis lo salva nel portachiavi di sistema; questo pannello non può rileggerlo.",
+      "connect": "Collega account",
+      "docs": "Come creare un service token",
+      "empty": "Incolla un service token.",
+      "password": "Sembra la password di un branch. Usa invece un service token dalle impostazioni dell'organizzazione.",
+      "format": "Questo non è un service token valido."
+    }
+  },
+  "binding": {
+    "organization": "Organizzazione",
+    "database": "Database",
+    "branch": "Branch",
+    "role": "Accesso",
+    "password": "Password del branch",
+    "missing": "Questa connessione non è collegata a un branch PlanetScale. Importa di nuovo il branch dalla finestra di connessione.",
+    "connectAccount": "Collega il tuo account PlanetScale per vedere i servizi di questo branch.",
+    "connectAccountAction": "Collega account PlanetScale"
+  },
+  "branch": {
+    "production": "Produzione",
+    "development": "Sviluppo",
+    "from": "da {{parent}}",
+    "notReady": "Non pronto"
+  },
+  "connectionSetup": {
+    "title": "Database PlanetScale",
+    "description": "Accedi con un service token e importa il branch di un database. I servizi PlanetScale del branch compaiono poi nell'Explorer.",
+    "linkedTitle": "Branch collegato",
+    "manageHint": "Modifica le impostazioni della connessione nella scheda Generale. Per usare un altro branch o livello di accesso, importalo come nuova connessione.",
+    "replaceToken": "Sostituisci service token"
+  },
+  "overview": {
+    "state": "Stato",
+    "region": "Regione",
+    "database": "Database",
+    "branches": "Branch",
+    "sharded": "Shardato",
+    "requireApproval": "Deploy request con approvazione",
+    "recommendations": "Raccomandazioni aperte",
+    "branch": "Questo branch",
+    "branchHint": "Il branch da cui è stata importata questa connessione.",
+    "parent": "Creato da",
+    "safeMigrations": "Safe migrations",
+    "clusterSize": "Dimensione cluster",
+    "keyspaces": "Keyspace",
+    "keyspacesHint": "Keyspace Vitess di questo branch. Ognuno compare come database nell'Explorer.",
+    "noKeyspaces": "Questo branch non ha keyspace.",
+    "shards": "{{count}} shard",
+    "unsharded": "Non shardato",
+    "connection": "Questa connessione",
+    "connectionHint": "Letto con le credenziali della connessione salvata.",
+    "currentDatabase": "Database corrente",
+    "user": "Utente",
+    "server": "Server"
+  },
+  "branches": {
+    "title": "Branch",
+    "hint": "Branch di produzione e di sviluppo di questo database.",
+    "empty": "Questo database non ha branch.",
+    "current": "questa connessione",
+    "columns": {
+      "name": "Nome",
+      "kind": "Tipo",
+      "state": "Stato",
+      "parent": "Creato da",
+      "safeMigrations": "Safe migrations",
+      "region": "Regione",
+      "clusterSize": "Dimensione cluster",
+      "updatedAt": "Aggiornato"
+    }
+  },
+  "deployRequests": {
+    "filter": "Stato delle deploy request",
+    "open": "Aperte",
+    "closed": "Chiuse",
+    "hint": "Modifiche allo schema proposte dai branch di sviluppo. Esegui, approva o annulla il deploy in PlanetScale.",
+    "empty": "Nessuna deploy request.",
+    "approved": "Approvata",
+    "notApproved": "Non approvata",
+    "back": "Tutte le deploy request",
+    "openInDashboard": "Apri in PlanetScale",
+    "number": "Deploy request",
+    "branches": "Branch",
+    "deployment": "Deploy",
+    "approval": "Approvazione",
+    "notes": "Note",
+    "operations": "Modifiche allo schema",
+    "operationsHint": "Istruzioni DDL applicate da questa deploy request.",
+    "noOperations": "Questa deploy request non modifica lo schema.",
+    "dropsData": "Elimina dati"
+  },
+  "insights": {
+    "title": "Query principali",
+    "hint": "Pattern di query su questo branch, ordinati per tempo totale. I valori arrivano da PlanetScale Insights.",
+    "period": "Intervallo",
+    "empty": "Nessuna query registrata in questo intervallo.",
+    "periods": {
+      "1h": "Ultima ora",
+      "6h": "Ultime 6 ore",
+      "1d": "Ultime 24 ore",
+      "7d": "Ultimi 7 giorni"
+    },
+    "columns": {
+      "sql": "Query",
+      "type": "Tipo",
+      "tables": "Tabelle",
+      "count": "Esecuzioni",
+      "totalTime": "Tempo totale",
+      "share": "Quota",
+      "p50": "p50",
+      "p99": "p99",
+      "rowsRead": "Righe lette per riga restituita",
+      "errors": "Errori",
+      "lastRun": "Ultima esecuzione"
+    }
+  },
+  "schema": {
+    "recommendations": "Raccomandazioni sullo schema",
+    "recommendationsHint": "Raccomandazioni aperte di PlanetScale, come indici da aggiungere o rimuovere.",
+    "noRecommendations": "Nessuna raccomandazione aperta.",
+    "lint": "Lint dello schema",
+    "lintHint": "Problemi che bloccherebbero una deploy request da questo branch.",
+    "noLint": "Nessun problema di lint.",
+    "docs": "Come risolverlo"
+  },
+  "backups": {
+    "title": "Backup",
+    "hint": "Backup di questo branch, dal più recente. Ripristinali da PlanetScale.",
+    "empty": "Questo branch non ha backup.",
+    "columns": {
+      "name": "Nome",
+      "state": "Stato",
+      "size": "Dimensione",
+      "policy": "Pianificazione",
+      "protected": "Protetto",
+      "createdAt": "Creato",
+      "expiresAt": "Scadenza"
+    }
+  }
+}
