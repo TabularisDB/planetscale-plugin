@@ -1,0 +1,9 @@
+{
+  "printWidth": 100,
+  "tabWidth": 4,
+  "singleQuote": true,
+  "bracketSpacing": false,
+  "overrides": [
+    {"files": ["*.json", "*.yml", "*.yaml", "*.md", ".tabularium"], "options": {"tabWidth": 2}}
+  ]
+}

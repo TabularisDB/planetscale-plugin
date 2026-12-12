@@ -1,0 +1,16 @@
+PlanetScale plugin for Tabularis.
+Copyright TabularisDB contributors.
+
+The JSON-RPC runtime, the account and workspace UI and the packaging scripts are
+derived from the Tabularis Supabase plugin (https://github.com/TabularisDB/supabase-plugin)
+and Neon plugin (https://github.com/TabularisDB/neon-plugin), Apache License 2.0.
+
+The MySQL column, default value and foreign key helpers in runtime/columns.ts are ported
+from the MySQL driver of Tabularis (https://github.com/TabularisDB/tabularis),
+Apache License 2.0.
+
+The PlanetScale mark path comes from Simple Icons (https://simpleicons.org/), CC0 1.0.
+
+PlanetScale names and marks belong to PlanetScale, Inc. The PlanetScale mark in assets/
+and in the plugin UI is used only to identify the integration. This project is not
+affiliated with or endorsed by PlanetScale, Inc.

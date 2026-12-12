@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="96" viewBox="0 0 600 96" role="img" aria-labelledby="title">
+  <title id="title">PlanetScale cloud workspace</title>
+  <!-- The PlanetScale mark is a trademark of PlanetScale, Inc., used here to identify the integration. Path from Simple Icons (CC0). -->
+  <g transform="translate(78 20) scale(2.333)">
+    <path d="M0 12C0 5.373 5.373 0 12 0c4.873 0 9.067 2.904 10.947 7.077l-15.87 15.87a11.981 11.981 0 0 1-1.935-1.099L14.99 12H12l-8.485 8.485A11.962 11.962 0 0 1 0 12Zm12.004 12L24 12.004C23.998 18.628 18.628 23.998 12.004 24Z" fill="#E6EDF3"/>
+  </g>
+  <text x="150" y="60" fill="#E6EDF3" font-family="Arial, Helvetica, sans-serif" font-size="31" font-weight="600">PlanetScale cloud workspace</text>
+</svg>
