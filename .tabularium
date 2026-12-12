@@ -1,0 +1,179 @@
+{
+  "$schema": "https://registry.tabularis.dev/manifest.schema.json?kind=cloud",
+  "id": "planetscale",
+  "name": "PlanetScale",
+  "version": "0.1.0",
+  "description": "PlanetScale workspace: sign in with a service token, import Vitess database branches with a dedicated password, and browse MySQL next to branches, deploy requests, Insights, schema recommendations and backups.",
+  "category": "database",
+  "kind": "cloud",
+  "tags": [
+    "planetscale",
+    "mysql",
+    "vitess",
+    "cloud",
+    "branching",
+    "deploy-requests",
+    "preview"
+  ],
+  "license": "Apache-2.0",
+  "readme": "README.md",
+  "homepage": "https://github.com/TabularisDB/planetscale-plugin",
+  "documentation_url": "https://github.com/TabularisDB/planetscale-plugin#readme",
+  "support": {
+    "issues_url": "https://github.com/TabularisDB/planetscale-plugin/issues"
+  },
+  "icon": "https://raw.githubusercontent.com/TabularisDB/planetscale-plugin/v0.1.0/assets/icon.svg",
+  "color": "#000000",
+  "min_runtime_version": "0.33.0",
+  "engine": "planetscale",
+  "paradigms": [
+    "relational"
+  ],
+  "default_port": 3306,
+  "interpreter": "node",
+  "executable": "dist/driver.js",
+  "capabilities": {
+    "schemas": false,
+    "views": true,
+    "routines": true,
+    "triggers": true,
+    "file_based": false,
+    "folder_based": false,
+    "connection_string": false,
+    "alter_primary_key": false,
+    "alter_column": false,
+    "create_foreign_keys": false,
+    "manage_tables": false,
+    "readonly": false,
+    "identifier_quote": "`",
+    "sql_dialect": "mysql",
+    "explain": true
+  },
+  "data_types": [
+    {
+      "name": "TINYINT",
+      "category": "numeric",
+      "requires_length": false,
+      "requires_precision": false
+    },
+    {
+      "name": "INT",
+      "category": "numeric",
+      "requires_length": false,
+      "requires_precision": false
+    },
+    {
+      "name": "BIGINT",
+      "category": "numeric",
+      "requires_length": false,
+      "requires_precision": false
+    },
+    {
+      "name": "DECIMAL",
+      "category": "numeric",
+      "requires_length": false,
+      "requires_precision": true
+    },
+    {
+      "name": "DOUBLE",
+      "category": "numeric",
+      "requires_length": false,
+      "requires_precision": false
+    },
+    {
+      "name": "CHAR",
+      "category": "string",
+      "requires_length": true,
+      "requires_precision": false
+    },
+    {
+      "name": "VARCHAR",
+      "category": "string",
+      "requires_length": true,
+      "requires_precision": false
+    },
+    {
+      "name": "TEXT",
+      "category": "string",
+      "requires_length": false,
+      "requires_precision": false
+    },
+    {
+      "name": "ENUM",
+      "category": "string",
+      "requires_length": true,
+      "requires_precision": false
+    },
+    {
+      "name": "BOOLEAN",
+      "category": "other",
+      "requires_length": false,
+      "requires_precision": false
+    },
+    {
+      "name": "DATE",
+      "category": "date",
+      "requires_length": false,
+      "requires_precision": false
+    },
+    {
+      "name": "DATETIME",
+      "category": "date",
+      "requires_length": false,
+      "requires_precision": false
+    },
+    {
+      "name": "TIMESTAMP",
+      "category": "date",
+      "requires_length": false,
+      "requires_precision": false
+    },
+    {
+      "name": "JSON",
+      "category": "json",
+      "requires_length": false,
+      "requires_precision": false
+    },
+    {
+      "name": "VARBINARY",
+      "category": "binary",
+      "requires_length": true,
+      "requires_precision": false
+    },
+    {
+      "name": "BLOB",
+      "category": "binary",
+      "requires_length": false,
+      "requires_precision": false
+    }
+  ],
+  "ui_extensions": [
+    {
+      "slot": "connection-modal.setup",
+      "module": "ui/dist/index.js",
+      "driver": "planetscale",
+      "order": 30,
+      "api_version": "0.4.1"
+    },
+    {
+      "slot": "explorer.services",
+      "module": "ui/dist/index.js",
+      "driver": "planetscale",
+      "order": 30,
+      "api_version": "0.4.1"
+    },
+    {
+      "slot": "settings.plugin.actions",
+      "module": "ui/dist/index.js",
+      "order": 30,
+      "api_version": "0.4.1"
+    },
+    {
+      "slot": "editor.workspace.content",
+      "module": "ui/dist/workspace.js",
+      "driver": "planetscale",
+      "order": 30,
+      "api_version": "0.4.1"
+    }
+  ]
+}

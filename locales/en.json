@@ -1,0 +1,200 @@
+{
+  "title": "PlanetScale",
+  "manage": "Open PlanetScale workspace",
+  "loading": "Loading…",
+  "refresh": "Refresh",
+  "requestFailed": "Request failed",
+  "gridLabel": "PlanetScale data",
+  "openDashboard": "Open in PlanetScale",
+  "unavailable": "Not available for this branch.",
+  "unknownService": "This PlanetScale service is unavailable.",
+  "noConnection": "Open a saved PlanetScale connection in the sidebar, then reopen this tab.",
+  "selectedConnection": "Selected connection",
+  "yes": "Yes",
+  "no": "No",
+  "services": {
+    "overview": "Overview",
+    "branches": "Branches",
+    "deployRequests": "Deploy requests",
+    "insights": "Insights",
+    "schema": "Schema health",
+    "backups": "Backups"
+  },
+  "account": {
+    "title": "Connect a PlanetScale account",
+    "connectPlanetScale": "Connect PlanetScale",
+    "description": "Connect your PlanetScale organization with a service token, choose a database branch and import it as a Tabularis connection.",
+    "manageDescription": "Store a PlanetScale service token. It replaces any token saved before.",
+    "connected": "Account connected",
+    "disconnect": "Disconnect account",
+    "organization": "Organization",
+    "chooseOrganization": "Choose an organization",
+    "database": "Database",
+    "chooseDatabase": "Choose a database",
+    "branch": "Branch",
+    "chooseBranch": "Choose a branch",
+    "noDatabases": "No databases are visible to this token. Choose another organization or check the token's permissions.",
+    "postgresUnsupported": "This is a PlanetScale Postgres database. This plugin connects to Vitess (MySQL) databases only.",
+    "databaseNotReady": "This database is not ready yet. Wait until PlanetScale finishes creating or waking it, then refresh.",
+    "kind": {
+      "vitess": "Vitess",
+      "postgres": "Postgres"
+    },
+    "role": {
+      "label": "Access",
+      "reader": "Read only",
+      "readerHint": "SELECT only. Recommended for production branches.",
+      "readwriter": "Read and write",
+      "readwriterHint": "Read and change data.",
+      "admin": "Administrator",
+      "adminHint": "Full access, including schema changes. Branches with safe migrations still take schema changes through deploy requests.",
+      "productionWarning": "This is a production branch. Changes made with this connection affect live data.",
+      "passwordHint": "Tabularis creates a dedicated branch password for this connection and stores it in your system keychain. You can delete it at any time from the branch settings."
+    },
+    "import": "Import connection",
+    "importing": "Creating the password and checking the connection…",
+    "imported": "Imported {{name}}",
+    "importedHint": "The connection is saved and opens like any other database connection. Its PlanetScale services appear in the Explorer.",
+    "done": "Done",
+    "token": {
+      "label": "Service token",
+      "hint": "Paste the token ID and the token as id:pscale_tkn_…, or the token alone. Tabularis stores it in the system keychain; this panel cannot read it back.",
+      "connect": "Connect account",
+      "docs": "How to create a service token",
+      "empty": "Paste a service token.",
+      "password": "This looks like a branch password. Use a service token from the organization settings instead.",
+      "format": "This is not a valid service token."
+    }
+  },
+  "binding": {
+    "organization": "Organization",
+    "database": "Database",
+    "branch": "Branch",
+    "role": "Access",
+    "password": "Branch password",
+    "missing": "This connection is not linked to a PlanetScale branch. Import the branch again from the connection dialog.",
+    "connectAccount": "Connect your PlanetScale account to see this branch's services.",
+    "connectAccountAction": "Connect PlanetScale account"
+  },
+  "branch": {
+    "production": "Production",
+    "development": "Development",
+    "from": "from {{parent}}",
+    "notReady": "Not ready"
+  },
+  "connectionSetup": {
+    "title": "PlanetScale database",
+    "description": "Sign in with a service token and import a database branch. PlanetScale services for the branch then appear in the Explorer.",
+    "linkedTitle": "Linked branch",
+    "manageHint": "Edit the connection settings in the General tab. To use another branch or access level, import it as a new connection.",
+    "replaceToken": "Replace service token"
+  },
+  "overview": {
+    "state": "State",
+    "region": "Region",
+    "database": "Database",
+    "branches": "Branches",
+    "sharded": "Sharded",
+    "requireApproval": "Deploy requests need approval",
+    "recommendations": "Open schema recommendations",
+    "branch": "This branch",
+    "branchHint": "The branch this connection was imported from.",
+    "parent": "Created from",
+    "safeMigrations": "Safe migrations",
+    "clusterSize": "Cluster size",
+    "keyspaces": "Keyspaces",
+    "keyspacesHint": "Vitess keyspaces on this branch. Each one is shown as a database in the Explorer.",
+    "noKeyspaces": "This branch has no keyspaces.",
+    "shards": "{{count}} shards",
+    "unsharded": "Unsharded",
+    "connection": "This connection",
+    "connectionHint": "Read with the saved connection's own credentials.",
+    "currentDatabase": "Current database",
+    "user": "User",
+    "server": "Server"
+  },
+  "branches": {
+    "title": "Branches",
+    "hint": "Production and development branches of this database.",
+    "empty": "This database has no branches.",
+    "current": "this connection",
+    "columns": {
+      "name": "Name",
+      "kind": "Type",
+      "state": "State",
+      "parent": "Created from",
+      "safeMigrations": "Safe migrations",
+      "region": "Region",
+      "clusterSize": "Cluster size",
+      "updatedAt": "Updated"
+    }
+  },
+  "deployRequests": {
+    "filter": "Deploy request state",
+    "open": "Open",
+    "closed": "Closed",
+    "hint": "Schema changes proposed from development branches. Deploy, approve or revert them in PlanetScale.",
+    "empty": "No deploy requests.",
+    "approved": "Approved",
+    "notApproved": "Not approved",
+    "back": "All deploy requests",
+    "openInDashboard": "Open in PlanetScale",
+    "number": "Deploy request",
+    "branches": "Branches",
+    "deployment": "Deployment",
+    "approval": "Approval",
+    "notes": "Notes",
+    "operations": "Schema changes",
+    "operationsHint": "DDL statements this deploy request applies.",
+    "noOperations": "This deploy request has no schema changes.",
+    "dropsData": "Drops data"
+  },
+  "insights": {
+    "title": "Top queries",
+    "hint": "Query patterns on this branch, sorted by total time. Values are reported by PlanetScale Insights.",
+    "period": "Time range",
+    "empty": "No queries were recorded in this time range.",
+    "periods": {
+      "1h": "Last hour",
+      "6h": "Last 6 hours",
+      "1d": "Last 24 hours",
+      "7d": "Last 7 days"
+    },
+    "columns": {
+      "sql": "Query",
+      "type": "Type",
+      "tables": "Tables",
+      "count": "Count",
+      "totalTime": "Total time",
+      "share": "Share",
+      "p50": "p50",
+      "p99": "p99",
+      "rowsRead": "Rows read per row returned",
+      "errors": "Errors",
+      "lastRun": "Last run"
+    }
+  },
+  "schema": {
+    "recommendations": "Schema recommendations",
+    "recommendationsHint": "Open recommendations from PlanetScale, such as indexes to add or remove.",
+    "noRecommendations": "No open recommendations.",
+    "lint": "Schema lint",
+    "lintHint": "Problems that would block a deploy request from this branch.",
+    "noLint": "No lint problems found.",
+    "docs": "How to fix it"
+  },
+  "backups": {
+    "title": "Backups",
+    "hint": "Backups of this branch, newest first. Restore them from PlanetScale.",
+    "empty": "This branch has no backups.",
+    "columns": {
+      "name": "Name",
+      "state": "State",
+      "size": "Size",
+      "policy": "Schedule",
+      "protected": "Protected",
+      "createdAt": "Created",
+      "expiresAt": "Expires"
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "name": "tabularis-planetscale-plugin",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/TabularisDB/planetscale-plugin.git"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "packageManager": "pnpm@10.30.3",
+  "scripts": {
+    "build": "pnpm build:runtime && pnpm build:ui",
+    "build:runtime": "tsc -p tsconfig.json",
+    "start": "node dist/driver.js",
+    "test": "node --test tests/*.test.mjs",
+    "format:check": "prettier --check .",
+    "format": "prettier --write .",
+    "package": "pnpm build && node scripts/package.mjs",
+    "install:dev": "pnpm build && node scripts/install.mjs",
+    "build:ui": "pnpm --dir ui build",
+    "test:ui": "pnpm --dir ui test",
+    "typecheck:ui": "pnpm --dir ui typecheck",
+    "test:package": "node tests/package-smoke.mjs"
+  },
+  "dependencies": {
+    "@tabularis/explain": "^0.3.1",
+    "mysql2": "^3.26.6"
+  },
+  "devDependencies": {
+    "@types/node": "^22.19.0",
+    "fflate": "^0.8.3",
+    "prettier": "^3.6.2",
+    "typescript": "^5.9.3"
+  }
+}
